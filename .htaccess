@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /emcali/SEGUROS_BOLIVAR/
+
+  # Route AWS API Gateway proxies
+  RewriteRule ^api-gateway/(.*)$ proxy.php?api_type=api&endpoint=$1 [QSA,L]
+  RewriteRule ^step-gateway/(.*)$ proxy.php?api_type=step&endpoint=$1 [QSA,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /emcali/SEGUROS_BOLIVAR/index.html [L]
+</IfModule>
